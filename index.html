@@ -69,7 +69,7 @@
 <circle class="core" cx="260" cy="260" r="57"/><text class="core-label" x="260" y="255">SHIVANG</text><text class="core-small" x="260" y="278">ENGINEERING CORE</text>
 </svg></div><div class="node-info" id="nodeInfo"><strong>SELECT A NODE</strong><span>Explore my engineering focus.</span></div>
 <div class="hero-note"><b>01 / ENGINEERING FOCUS</b>Connected intelligence & decentralized systems</div>
-
+<div class="hero-photo" id="photoFrame"><img id="profileImage" src="./shivang.png" alt="Profile portrait of Shivang Kushwaha" style="display:block;" /></div>
 </div></div><div class="scroll-cue">SCROLL TO EXPLORE</div></section>
 <section class="metrics"><div class="wrap metric-grid reveal"><div class="metric"><strong>6+</strong><span>Years building software since Oct 2020</span></div><div class="metric"><strong>18+</strong><span>Engineers led on Soul Super Wallet</span></div><div class="metric"><strong>200+</strong><span>SQL queries & procedures on Rawi</span></div><div class="metric"><strong>150%+</strong><span>Reward distribution performance improvement on Super One</span></div></div></section>
 <section class="section" id="capabilities"><div class="wrap"><div class="section-head reveal"><div><div class="eyebrow">Technical identity / 02</div><h2>The systems<br/>I build.</h2></div><p>Across intelligent software, decentralized infrastructure, and backend platforms—my work focuses on connecting complex systems into reliable products.</p></div>
@@ -132,8 +132,8 @@ const backdrop=document.getElementById('modalBackdrop');function openModal(key){
 document.querySelectorAll('[data-modal]').forEach(btn=>btn.addEventListener('click',()=>openModal(btn.dataset.modal)));function closeModal(){backdrop.classList.remove('open');document.body.style.overflow=''}document.getElementById('modalClose').addEventListener('click',closeModal);backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 // Interactive hero network
 const nodeInfo=document.getElementById('nodeInfo');document.querySelectorAll('.net-node').forEach(node=>{const activate=()=>{document.querySelectorAll('.net-node').forEach(n=>n.classList.remove('selected'));node.classList.add('selected');nodeInfo.innerHTML='<strong>'+node.dataset.name+'</strong><span>'+node.dataset.info+'</span>'};node.addEventListener('click',activate);node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});node.setAttribute('tabindex','0');node.setAttribute('role','button')});
-// Photo upload: local preview for this browser session. Replace with a static image file for deployment if preferred.
-const photoInput=document.getElementById('photoInput'),photo=document.getElementById('profileImage'),placeholder=document.getElementById('photoPlaceholder');document.getElementById('photoBtn').addEventListener('click',()=>photoInput.click());photoInput.addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){showToast('Please choose an image file');return}const url=URL.createObjectURL(file);photo.src=url;photo.style.display='block';placeholder.style.display='none';showToast('Photo preview updated. Add the image file to your site to make it permanent.')});
+// Profile photo is loaded from ./shivang.png
+
 // Theme
 const themeBtn=document.getElementById('themeBtn');themeBtn.addEventListener('click',()=>{const current=document.documentElement.getAttribute('data-theme')||'dark';const next=current==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);themeBtn.textContent=next==='dark'?'◐':'☼';try{localStorage.setItem('portfolio-theme',next)}catch(e){}});try{const saved=localStorage.getItem('portfolio-theme');if(saved)document.documentElement.setAttribute('data-theme',saved)}catch(e){}
 // Mobile nav
